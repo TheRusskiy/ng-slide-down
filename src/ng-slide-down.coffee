@@ -29,19 +29,26 @@ angular.module("ng-slide-down", []).directive "ngSlideDown", ($timeout )->
       $timeout ->
         $timeout.cancel(openPromise) if openPromise
         element.css {
-          overflow: "hidden"
-          transitionProperty: "height"
-          transitionDuration: "#{duration}s"
-          transitionTimingFunction: timingFunction
           height: getHeight()
         }
-        openPromise = $timeout ()->
+
+        $timeout ->
           element.css {
-            overflow: "visible"
-            transition: "none",
-            height: "auto"
+            overflow: "hidden"
+            transitionProperty: "height"
+            transitionDuration: "#{duration}s"
+            transitionTimingFunction: timingFunction
           }
-        , duration*1000
+
+          openPromise = $timeout ()->
+            element.css {
+              overflow: "visible"
+              transition: "none",
+              height: "auto"
+            }
+          , duration*1000, false
+        , 0, false
+      ,0, false
 
 
     hide = ()->
@@ -69,7 +76,7 @@ angular.module("ng-slide-down", []).directive "ngSlideDown", ($timeout )->
             height: getHeight()
           }
           element[0].clientHeight # Force reflow so the animation triggers reliably
-        $timeout hide
+        $timeout hide, 0, false
 
   return {
     restrict: 'A'
